@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#102a43">
+    <meta name="description" content="Shop garments, electronics, stationery, furniture and everyday essentials at Rahul Garments & General Store.">
+    <title>Rahul Garments & General Store</title>
+    <link rel="icon" type="image/png" href="logo.png">
+    <link rel="stylesheet" href="style_branded.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <div class="announcement-bar">
+        <span>Free delivery on orders above ₹499</span>
+        <span class="announcement-divider" aria-hidden="true">•</span>
+        <span>Trusted local shopping since 2012</span>
+    </div>
+
+    <header class="site-header">
+        <div class="header-main">
+            <a href="#shop" class="brand-identity" data-section="shop" aria-label="Rahul Garments home">
+                <img src="logo.png" alt="" class="brand-logo">
+                <span class="brand-text">
+                    <strong>RAHUL</strong>
+                    <span>GARMENTS &amp; GENERAL STORE</span>
+                </span>
+            </a>
+            <form class="search-bar" id="search-form" role="search">
+                <label class="sr-only" for="search-input">Search products</label>
+                <input type="search" id="search-input" placeholder="Search products..." autocomplete="off">
+                <button type="submit" aria-label="Search">⌕</button>
+            </form>
+            <nav class="user-cart-links" aria-label="Account and cart">
+                <button class="nav-link" type="button" data-section="admin">Manage store</button>
+                <button class="cart-link" type="button" data-section="cart">
+                    <span aria-hidden="true">🛒</span> Cart <span class="cart-count" id="cart-count">0</span>
+                </button>
+            </nav>
+        </div>
+        <nav class="category-nav" aria-label="Product categories">
+            <button type="button" class="category-link active" data-category="All">All products</button>
+            <button type="button" class="category-link" data-category="Electronics">Electronics</button>
+            <button type="button" class="category-link" data-category="Furniture">Furniture</button>
+            <button type="button" class="category-link" data-category="Stationery">Stationery</button>
+            <button type="button" class="category-link" data-category="Garments">Garments</button>
+            <button type="button" class="category-link" data-category="Personal Care">Personal care</button>
+            <button type="button" class="category-link" data-section="orders">My orders</button>
+        </nav>
+    </header>
+
+    <main class="container">
+        <div id="app-message" class="app-message" role="status" aria-live="polite" hidden></div>
+
+        <section id="shop" class="page-section active" aria-labelledby="hero-title">
+            <div class="hero-banner">
+                <div class="hero-copy">
+                    <span class="eyebrow">YOUR NEIGHBOURHOOD STORE, ONLINE</span>
+                    <h1 id="hero-title">Everyday finds.<br><span>Made a little easier.</span></h1>
+                    <p>Discover thoughtful picks for your home, work, wardrobe and daily routine.</p>
+                    <button class="hero-cta" type="button" data-scroll-to="catalog">Explore the collection <span aria-hidden="true">→</span></button>
+                </div>
+                <div class="hero-art" aria-hidden="true">
+                    <div class="hero-orbit"></div>
+                    <img src="image/furniture-01.jpg" alt="">
+                    <span class="hero-sticker">Since<br><strong>2012</strong></span>
+                </div>
+                <div class="hero-footnote"><span class="hero-dot"></span> A little bit of everything, all in one place</div>
+            </div>
+
+            <div class="trust-strip" aria-label="Store benefits">
+                <div><span class="trust-icon">✦</span><span><strong>Carefully chosen</strong><small>Everyday essentials</small></span></div>
+                <div><span class="trust-icon">⌂</span><span><strong>Local and personal</strong><small>Here for our community</small></span></div>
+                <div><span class="trust-icon">♡</span><span><strong>Easy shopping</strong><small>Browse at your own pace</small></span></div>
+            </div>
+
+            <div class="catalog-heading" id="catalog">
+                <div>
+                    <span class="eyebrow">THE STORE COLLECTION</span>
+                    <h2 class="section-title">Find your next favourite</h2>
+                </div>
+                <p id="product-count" class="muted"></p>
+            </div>
+            <div id="product-list" class="product-grid" aria-live="polite"></div>
+        </section>
+
+        <section id="cart" class="page-section" aria-labelledby="cart-title">
+            <div class="page-heading">
+                <span class="eyebrow">YOUR PICKS</span>
+                <h1 id="cart-title">Shopping cart</h1>
+                <p>Take a final look at your items before placing your order.</p>
+            </div>
+            <div class="cart-layout">
+                <div class="table-wrap">
+                    <table class="cart-table">
+                        <thead><tr><th scope="col">Product</th><th scope="col">Price</th><th scope="col">Quantity</th><th scope="col">Total</th><th scope="col"><span class="sr-only">Remove</span></th></tr></thead>
+                        <tbody id="cart-items"></tbody>
+                    </table>
+                    <div id="cart-empty" class="empty-state" hidden>
+                        <span class="empty-icon" aria-hidden="true">🛍</span>
+                        <h2>Your cart is waiting</h2>
+                        <p>Find something you love in our collection.</p>
+                        <button class="btn-primary" type="button" data-section="shop">Browse products</button>
+                    </div>
+                </div>
+                <aside class="checkout-box">
+                    <span class="eyebrow">ORDER SUMMARY</span>
+                    <h2>Ready when you are</h2>
+                    <div class="summary-row"><span>Subtotal</span><strong>₹<span id="cart-total">0</span></strong></div>
+                    <p class="summary-note">Delivery details and payment will be confirmed with your order.</p>
+                    <button class="btn-primary checkout-button" id="checkout-button" type="button">Continue to checkout <span aria-hidden="true">→</span></button>
+                    <button class="text-button" type="button" data-section="shop">Continue shopping</button>
+                </aside>
+            </div>
+        </section>
+
+        <section id="orders" class="page-section" aria-labelledby="orders-title">
+            <div class="page-heading">
+                <span class="eyebrow">A LITTLE HISTORY</span>
+                <h1 id="orders-title">Recent orders</h1>
+                <p>Orders placed in this local demo are listed here.</p>
+            </div>
+            <div id="order-list" class="order-list"></div>
+        </section>
+
+        <section id="admin" class="page-section" aria-labelledby="admin-title">
+            <div class="page-heading">
+                <span class="eyebrow">STORE TOOLS</span>
+                <h1 id="admin-title">Inventory management</h1>
+                <p>Add products and keep an eye on available stock.</p>
+            </div>
+            <form id="add-product-form" class="admin-form">
+                <h2>Add a product</h2>
+                <div class="form-grid">
+                    <label>Product name<input type="text" id="p-name" name="name" maxlength="80" placeholder="e.g. Cotton shirt" required></label>
+                    <label>Category<input type="text" id="p-cat" name="category" maxlength="40" placeholder="e.g. Garments" required></label>
+                    <label>Price (₹)<input type="number" id="p-price" name="price" min="0.01" max="10000000" step="0.01" placeholder="499" required></label>
+                    <label>Starting stock<input type="number" id="p-stock" name="stock" min="0" max="100000" step="1" placeholder="10" required></label>
+                    <label class="form-wide">Image URL (optional)<input type="url" id="p-image" name="image" placeholder="https://..."></label>
+                </div>
+                <button type="submit" class="btn-primary">Add to inventory</button>
+            </form>
+            <div class="inventory-heading"><h2>Current inventory</h2><span id="inventory-count" class="muted"></span></div>
+            <div id="admin-inventory" class="table-wrap"></div>
+        </section>
+    </main>
+
+    <div id="checkout-modal" class="modal" hidden>
+        <div class="modal-backdrop" data-close-modal></div>
+        <section class="modal-content" role="dialog" aria-modal="true" aria-labelledby="checkout-title" aria-describedby="demo-payment-note">
+            <button type="button" class="modal-close" data-close-modal aria-label="Close checkout">×</button>
+            <span class="eyebrow">JUST ONE MORE THING</span>
+            <h2 id="checkout-title">Place your order</h2>
+            <p class="modal-total">Order total <strong>₹<span id="modal-total-amount">0</span></strong></p>
+            <form id="checkout-form">
+                <label>Your name<input type="text" id="customer-name" name="customer" maxlength="80" autocomplete="name" placeholder="Name for your order" required></label>
+                <fieldset class="payment-options">
+                    <legend>Choose a demo payment option</legend>
+                    <label class="payment-option"><input type="radio" name="pay-method" value="COD" checked><span><strong>Cash on delivery</strong><small>Pay when your order arrives</small></span></label>
+                    <label class="payment-option"><input type="radio" name="pay-method" value="UPI"><span><strong>UPI (demo only)</strong><small>No payment will be collected</small></span></label>
+                </fieldset>
+                <p id="demo-payment-note" class="demo-note">This project does not process payments. Payment integrations must be set up before taking real orders.</p>
+                <button type="submit" class="btn-primary checkout-button">Place order <span aria-hidden="true">→</span></button>
+            </form>
+        </section>
+    </div>
+
+    <footer class="site-footer">
+        <a href="#shop" class="footer-brand" data-section="shop"><img src="logo.png" alt="" class="footer-logo"><span>Rahul Garments &amp; General Store</span></a>
+        <p>Est. 2012 <span aria-hidden="true">•</span> Quality finds for everyday life</p>
+        <small>Local shopping, with a personal touch.</small>
+    </footer>
+</body>
+</html>
